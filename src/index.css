@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* TradingView widget full width */
+.tradingview-widget-container {
+  width: 100%;
+}
+.tradingview-widget-container__widget {
+  width: 100%;
+}
