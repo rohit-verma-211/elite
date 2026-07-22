@@ -25,7 +25,7 @@ export default function Footer() {
             <h2 className="text-xl font-bold">EliteBrokedge Securities</h2>
             <a href="tel:8178546213" className="text-blue-300 hover:text-white text-sm">+91 8655926062</a>
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=elitebrokedge@gmail.com" target="_blank" rel="noreferrer" className="text-blue-300 hover:text-white text-sm">
-              Email Us
+              Email: elitebrokedge@gmail.com
             </a>
 
             {/* Social icons using real URLs from original */}

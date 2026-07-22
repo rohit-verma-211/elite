@@ -46,11 +46,11 @@ function Hero({ user, onSignIn }) {
     <section id="home" className="bg-white text-black py-43 mb-0">
       <div className="container mx-auto gap-5 px-4 flex flex-col md:flex-row items-center">
         <div className="md:w-1/2 mb-10 md:mb-0">
-          <h1 className="text-5xl md:text-5xl text-blue-900 leading-snug font-bold mb-4">
+          <h1 className="text-2xl md:text-5xl text-blue-900 leading-snug font-bold mb-4">
             YOUR WEALTH <br />OUR EXPERTISE
           </h1>
-          <p className="text-3xl text-gray-600 font-semibold leading-snug mb-8">
-            Empowering traders and investers with secure <br />platforms to simplify
+          <p className="text-lg text-gray-600 font-semibold leading-snug mb-8">
+            Empowering traders and investors with secure <br />platforms to simplify
             your market journey and <br /> enhance your investing experience.
           </p>
           <div className="flex space-x-4">
@@ -111,7 +111,7 @@ function TradingSection() {
               Our flagship trading platform offers lightning-fast execution,
               advanced charting tools, and customizable layouts for professional traders.
             </p>
-            <ul className="space-y-3 text-xl mb-8">
+            <ul className="space-y-3 text-lg mb-8">
               {[
                 "Real-time market data and news",
                 "Advanced order types and algorithms",
