@@ -6,16 +6,14 @@
 // itself uses. Two practical constraints shape everything below:
 //
 //   1. CORS: browsers block direct calls to query1.finance.yahoo.com
-//      from a page hosted on another domain. We route requests through
-//      a public CORS proxy (allorigins.win) so this works from a plain
-//      static site with no backend of your own. This proxy is free and
-//      unofficial — fine for a personal/demo project, but if you ship
-//      this to real users, swap PROXY_URL for your own tiny serverless
-//      function (Vercel/Netlify/Cloudflare Worker) that just forwards
-//      the request server-side. That removes the CORS problem entirely
-//      and isn't subject to a third party's uptime or rate limits.
-//   2. No official rate limit is published, but hammering it (or the
-//      proxy) is a good way to get temporarily blocked. So we still:
+//      from a page hosted on another domain. In dev, Vite's own proxy
+//      (vite.config.js) handles this. In production, requests go to
+//      our own Vercel serverless function at /api/yahoo (see
+//      api/yahoo.js), which fetches Yahoo server-side and returns
+//      plain JSON — no CORS issue, and no dependency on any
+//      third-party proxy's uptime or rate limits.
+//   2. No official rate limit is published, but hammering it is still
+//      a good way to get temporarily blocked. So we still:
 //      - Cache every response in localStorage with a TTL (quotes: 2
 //        minutes, daily history: 24 hours).
 //      - Cap concurrent in-flight requests instead of firing 10+ at once.
@@ -23,16 +21,15 @@
 //        never goes blank.
 // ============================================================
 
-const PROXY_URL = "https://api.allorigins.win/raw?url=";
-
 // In dev (`npm run dev`), calls go through the Vite proxy defined in
-// vite.config.js — no CORS issue, no third-party proxy involved.
-// In a production build there's no dev server to proxy through, so we
-// fall back to the public allorigins.win CORS proxy (see the big
-// comment above) unless you've swapped in your own.
-const CHART_BASE = import.meta.env.DEV
-  ? "/yahoo-api/v8/finance/chart"
-  : "https://query1.finance.yahoo.com/v8/finance/chart";
+// vite.config.js. In production, calls go to our own /api/yahoo
+// serverless function instead of Yahoo directly.
+function buildChartUrl(yahooSymbol, range, interval) {
+  if (import.meta.env.DEV) {
+    return `/yahoo-api/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?range=${range}&interval=${interval}`;
+  }
+  return `/api/yahoo?symbol=${encodeURIComponent(yahooSymbol)}&range=${range}&interval=${interval}`;
+}
 
 const QUOTE_TTL = 2 * 60 * 1000;        // 2 minutes
 const DAILY_TTL = 24 * 60 * 60 * 1000;  // 24 hours
@@ -88,10 +85,9 @@ function enqueue(fn, priority) {
   });
 }
 
-async function fetchJson(targetUrl, priority) {
+async function fetchJson(url, priority) {
   return enqueue(async () => {
-    const finalUrl = import.meta.env.DEV ? targetUrl : PROXY_URL + encodeURIComponent(targetUrl);
-    const res = await fetch(finalUrl);
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }, priority);
@@ -110,7 +106,7 @@ export async function fetchQuote(yahooSymbol, { priority = false } = {}) {
   if (isFresh(cached, QUOTE_TTL)) return { data: cached.data, stale: false, source: "cache" };
 
   try {
-    const url = `${CHART_BASE}/${encodeURIComponent(yahooSymbol)}?range=5d&interval=1d`;
+    const url = buildChartUrl(yahooSymbol, "5d", "1d");
     const json = await fetchJson(url, priority);
     const result = getChartResult(json);
     const meta = result?.meta;
@@ -157,7 +153,7 @@ export async function fetchDailySeries(yahooSymbol, { priority = false } = {}) {
   if (isFresh(cached, DAILY_TTL)) return { data: cached.data, stale: false, source: "cache" };
 
   try {
-    const url = `${CHART_BASE}/${encodeURIComponent(yahooSymbol)}?range=5y&interval=1d`;
+    const url = buildChartUrl(yahooSymbol, "5y", "1d");
     const json = await fetchJson(url, priority);
     const result = getChartResult(json);
     const timestamps = result?.timestamp;
