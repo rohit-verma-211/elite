@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="w-full md:w-1/4 flex flex-col gap-4">
             <Link to="/">
               <img
-                src="https://elitebrokedge.live/src/images/footer.jpg"
+                src="/images/footer.jpg"
                 alt="EliteBrokedge"
                 className="h-10"
                 onError={e => e.target.style.display = "none"}

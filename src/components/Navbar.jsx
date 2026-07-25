@@ -21,7 +21,7 @@ export default function Navbar({ user, onSignIn, onSignOut }) {
         {/* Logo */}
         <Link to="/" className="flex items-center space-x-2">
           <img
-            src="https://elitebrokedge.live/src/images/6.png"
+            src="/images/6.png"
             alt="Elitebrokedge Logo"
             className="h-9 w-auto"
             onError={e => {

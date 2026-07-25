@@ -72,7 +72,7 @@ function Hero({ user, onSignIn }) {
         </div>
         <div className="md:w-1/2">
           <img
-            src="https://elitebrokedge.live/src/images/5.png"
+            src="/images/5.png"
             alt="Hero Image"
             className="w-full h-auto rounded-lg"
             onError={e => {
@@ -99,7 +99,7 @@ function TradingSection() {
         <div className="flex flex-col md:flex-row items-center">
           <div className="md:w-1/2 mb-8 md:mb-0">
             <img
-              src="https://elitebrokedge.live/src/images/pic.png"
+              src="/images/pic.png"
               alt="Trading Platform"
               className="rounded-lg w-full"
               onError={e => e.target.style.display = "none"}
@@ -136,12 +136,12 @@ function TradingSection() {
 
 // ── Investments ──────────────────────────────────────────────
 const INVESTMENTS = [
-  { label: "Stocks",       img: "https://elitebrokedge.live/src/images/stocks.jpeg", desc: "Buy and sell shares in companies to grow wealth.", href: "/stocks" },
-  { label: "IPO",          img: "https://elitebrokedge.live/src/images/ipo.jpg",     desc: "Participate in Initial Public Offerings and invest early.", href: "#" },
-  { label: "F&O",          img: "https://elitebrokedge.live/src/images/fo.png",      desc: "Trade in futures and options to manage risk or speculate.", href: "#" },
-  { label: "Mutual Funds", img: "https://elitebrokedge.live/src/images/mutual.png",  desc: "Invest in diversified portfolios managed by professionals.", href: "#" },
-  { label: "US Stocks",    img: "https://elitebrokedge.live/src/images/us.jpg",      desc: "Invest in top US companies from India.", href: "#" },
-  { label: "Bonds",        img: "https://elitebrokedge.live/src/images/bonds.png",   desc: "Fixed income securities for stable returns.", href: "#" },
+  { label: "Stocks",       img: "/images/stocks.jpeg", desc: "Buy and sell shares in companies to grow wealth.", href: "/stocks" },
+  { label: "IPO",          img: "/images/ipo.jpg",     desc: "Participate in Initial Public Offerings and invest early.", href: "#" },
+  { label: "F&O",          img: "/images/fo.png",      desc: "Trade in futures and options to manage risk or speculate.", href: "#" },
+  { label: "Mutual Funds", img: "/images/mutual.png",  desc: "Invest in diversified portfolios managed by professionals.", href: "#" },
+  { label: "US Stocks",    img: "/images/us.jpg",      desc: "Invest in top US companies from India.", href: "#" },
+  { label: "Bonds",        img: "/images/bonds.png",   desc: "Fixed income securities for stable returns.", href: "#" },
 ];
 
 function InvestmentsSection() {
@@ -190,10 +190,10 @@ function InvestmentsSection() {
 
 // ── About ────────────────────────────────────────────────────
 const WHY_CARDS = [
-  { img: "https://elitebrokedge.live/src/images/icon1.svg", title: "Transparency & Trust", desc: "We prioritize clear and open communication in every aspect of our customers' investments and services. We believe that transparency fosters trust, which is essential for building strong and lasting relationships." },
-  { img: "https://elitebrokedge.live/src/images/icon2.svg", title: "Right Investments", desc: "We help customers make informed decisions about their investments by providing expert guidance and support through every step of their financial journey with our experienced relationship managers." },
-  { img: "https://elitebrokedge.live/src/images/icon3.svg", title: "Flexible Investment Approach", desc: "We recognize every investor is unique, so we offer flexible, personalized investment solutions that empower our customers to invest according to their individual goals, preferences, and risk appetite." },
-  { img: "https://elitebrokedge.live/src/images/icon4.svg", title: "Technology", desc: "We use advanced technology, including algo-driven tools, to deliver a secure, efficient, and seamless investment experience, ensuring assets are protected, data remains safe, and processes stay smooth and intuitive for customers." },
+  { img: "/images/icon1.svg", title: "Transparency & Trust", desc: "We prioritize clear and open communication in every aspect of our customers' investments and services. We believe that transparency fosters trust, which is essential for building strong and lasting relationships." },
+  { img: "/images/icon2.svg", title: "Right Investments", desc: "We help customers make informed decisions about their investments by providing expert guidance and support through every step of their financial journey with our experienced relationship managers." },
+  { img: "/images/icon3.svg", title: "Flexible Investment Approach", desc: "We recognize every investor is unique, so we offer flexible, personalized investment solutions that empower our customers to invest according to their individual goals, preferences, and risk appetite." },
+  { img: "/images/icon4.svg", title: "Technology", desc: "We use advanced technology, including algo-driven tools, to deliver a secure, efficient, and seamless investment experience, ensuring assets are protected, data remains safe, and processes stay smooth and intuitive for customers." },
 ];
 
 function AboutSection() {
@@ -233,9 +233,9 @@ function AboutSection() {
 
 // ── Research ─────────────────────────────────────────────────
 const RESEARCH = [
-  { img: "https://elitebrokedge.live/src/images/report.png",   title: "Daily Reports",      desc: "Get comprehensive daily market analysis and actionable trading ideas." },
-  { img: "https://elitebrokedge.live/src/images/analysis.png", title: "Technical Analysis", desc: "Advanced charting tools with expert technical analysis indicators." },
-  { img: "https://elitebrokedge.live/src/images/calender.png", title: "Earnings Calendar",  desc: "Stay ahead with our comprehensive earnings calendar and forecasts." },
+  { img: "/images/report.png",   title: "Daily Reports",      desc: "Get comprehensive daily market analysis and actionable trading ideas." },
+  { img: "/images/analysis.png", title: "Technical Analysis", desc: "Advanced charting tools with expert technical analysis indicators." },
+  { img: "/images/calender.png", title: "Earnings Calendar",  desc: "Stay ahead with our comprehensive earnings calendar and forecasts." },
 ];
 
 function ResearchSection() {
@@ -262,13 +262,13 @@ function ResearchSection() {
 
 // ── Insurance ────────────────────────────────────────────────
 const INSURANCE = [
-  { img: "https://elitebrokedge.live/src/images/insurance (2).png", sub: "Lowest Price Guarantee", label: "Term Life\nInsurance",              badge: "Covers Covid-19",  bc: "bg-green-100 text-green-800" },
-  { img: "https://elitebrokedge.live/src/images/health-insurance.png", sub: "FREE Home Visit",      label: "Health\nInsurance",                badge: "Covers Covid-19",  bc: "bg-green-100 text-green-800" },
-  { img: "https://elitebrokedge.live/src/images/rising.png",           sub: "In-Built Life Cover",  label: "Investment Plans",                 badge: "Save Tax",         bc: "bg-orange-100 text-orange-800" },
-  { img: "https://elitebrokedge.live/src/images/car_13561529.png",     sub: "Upto 91% Discount",    label: "Car\nInsurance",                   badge: "Instant Policy",   bc: "bg-green-100 text-green-800" },
-  { img: "https://elitebrokedge.live/src/images/insurance (1).png",    sub: "Upto 85% Discount",    label: "2 Wheeler\nInsurance",             badge: "Instant Policy",   bc: "bg-green-100 text-green-800" },
-  { img: "https://elitebrokedge.live/src/images/gr (3).png",           sub: "Upto 85% Discount",    label: "Terms Plans with\nReturn of Premium", badge: null,            bc: "" },
-  { img: "https://elitebrokedge.live/src/images/gr (1).png",           sub: "Upto 85% Discount",    label: "Guaranteed Return\nPlans",         badge: null,               bc: "" },
+  { img: "/images/insurance (2).png", sub: "Lowest Price Guarantee", label: "Term Life\nInsurance",              badge: "Covers Covid-19",  bc: "bg-green-100 text-green-800" },
+  { img: "/images/health-insurance.png", sub: "FREE Home Visit",      label: "Health\nInsurance",                badge: "Covers Covid-19",  bc: "bg-green-100 text-green-800" },
+  { img: "/images/rising.png",           sub: "In-Built Life Cover",  label: "Investment Plans",                 badge: "Save Tax",         bc: "bg-orange-100 text-orange-800" },
+  { img: "/images/car_13561529.png",     sub: "Upto 91% Discount",    label: "Car\nInsurance",                   badge: "Instant Policy",   bc: "bg-green-100 text-green-800" },
+  { img: "/images/insurance (1).png",    sub: "Upto 85% Discount",    label: "2 Wheeler\nInsurance",             badge: "Instant Policy",   bc: "bg-green-100 text-green-800" },
+  { img: "/images/gr (3).png",           sub: "Upto 85% Discount",    label: "Terms Plans with\nReturn of Premium", badge: null,            bc: "" },
+  { img: "/images/gr (1).png",           sub: "Upto 85% Discount",    label: "Guaranteed Return\nPlans",         badge: null,               bc: "" },
   { img: "https://static.pbcdn.in/cdn/images/home/term_insurance_women-term.png", sub: "Upto 20% Cheaper", label: "Term Insurance\n(Women)", badge: null,               bc: "" },
 ];
 
